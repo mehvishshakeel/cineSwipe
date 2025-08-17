@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSwipe - Movie Discovery Together</title>
+    <link rel="stylesheet" href="landing-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="landing-container">
+        <!-- Background Animation -->
+        <div class="background-animation">
+            <div class="floating-card card-1"></div>
+            <div class="floating-card card-2"></div>
+            <div class="floating-card card-3"></div>
+            <div class="floating-card card-4"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="landing-header">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>CineSwipe</h1>
+            </div>
+            <p class="tagline">Discover movies together with friends</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="landing-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section" id="welcomeSection">
+                <h2>Welcome to CineSwipe!</h2>
+                <p>Enter your name to get started</p>
+                
+                <form class="name-form" id="nameForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="userName" placeholder="Enter your name" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i>
+                        Continue
+                    </button>
+                </form>
+            </div>
+
+            <!-- Room Options Section -->
+            <div class="room-options-section hidden" id="roomOptionsSection">
+                <h2>Hello, <span id="userNameDisplay"></span>!</h2>
+                <p>Choose how you want to watch movies</p>
+                
+                <div class="room-options">
+                    <div class="room-option" id="createRoomOption">
+                        <div class="option-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Create New Room</h3>
+                        <p>Start a new movie session and invite friends</p>
+                        <button class="btn btn-secondary" onclick="showCreateRoom()">
+                            Create Room
+                        </button>
+                    </div>
+                    
+                    <div class="room-option" id="joinRoomOption">
+                        <div class="option-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <h3>Join Existing Room</h3>
+                        <p>Enter a room key to join friends</p>
+                        <button class="btn btn-secondary" onclick="showJoinRoom()">
+                            Join Room
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="btn btn-back" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
+            </div>
+
+            <!-- Create Room Section -->
+            <div class="create-room-section hidden" id="createRoomSection">
+                <h2>Create New Room</h2>
+                <p>Share this room key with your friends</p>
+                
+                <div class="room-key-display">
+                    <div class="room-key">
+                        <span id="generatedRoomKey">Loading...</span>
+                        <button class="copy-btn" onclick="copyRoomKey()" id="copyBtn">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="room-key-label">Room Key</p>
+                </div>
+                
+                <div class="room-info">
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        <span>Waiting for friends to join...</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Room expires in <span id="roomExpiry">24:00</span></span>
+                    </div>
+                </div>
+                
+                <div class="room-actions">
+                    <button class="btn btn-primary" onclick="startRoom()" id="startRoomBtn" disabled>
+                        <i class="fas fa-play"></i>
+                        Start Room (Waiting for friends...)
+                    </button>
+                    <button class="btn btn-back" onclick="showRoomOptions()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+            </div>
+
+            <!-- Join Room Section -->
+            <div class="join-room-section hidden" id="joinRoomSection">
+                <h2>Join Room</h2>
+                <p>Enter the room key provided by your friend</p>
+                
+                <form class="join-room-form" id="joinRoomForm">
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="text" id="roomKeyInput" placeholder="Enter room key" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Join Room
+                    </button>
+                </form>
+                
+                <button class="btn btn-back" onclick="showRoomOptions()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
+            </div>
+
+            <!-- Room Loading Section -->
+            <div class="room-loading-section hidden" id="roomLoadingSection">
+                <div class="loading-animation">
+                    <div class="spinner"></div>
+                    <h3>Loading Room...</h3>
+                    <p>Please wait while we set up your movie session</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="landing-footer">
+            <p>Powered by <a href="https://www.themoviedb.org/" target="_blank">TMDB</a></p>
+            <p>&copy; 2024 CineSwipe. Made with ❤️ for movie lovers.</p>
+        </footer>
+    </div>
+
+    <script src="landing-script.js"></script>
+</body>
+</html>
